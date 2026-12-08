@@ -52,10 +52,10 @@
    "title": "Models",
    "properties": {},
    "widgets_values": [
-    "## Models\n\nFibo 2 needs fibo2_dev_int8_convrot in `diffusion_models/` and qwen3vl_4b_bf16 in `text_encoders/`, both from [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0), and flux2-vae in `vae/` from [Comfy-Org/ERNIE-Image](https://huggingface.co/Comfy-Org/ERNIE-Image).\n\nThe prompt's vision model is qwen3.5_9b_w4a8_gptq in `text_encoders/`, from [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image). To use Claude instead, set provider to claude and put an API key in `ComfyUI/user/anthropic_api_key.txt`.\n\nFace Identity Check downloads its FaceNet weights (about 110 MB) the first time it runs."
+    "## Models\n\nFibo 2 needs fibo2_dev_int8_convrot in `diffusion_models/`, qwen3vl_4b_bf16 in `text_encoders/` and flux2-vae in `vae/`, all from [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0).\n\nThe prompt's vision model is qwen3.5_9b_w4a8_gptq in `text_encoders/`, from [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image). To use Claude instead, set provider to claude and put an API key in `ComfyUI/user/anthropic_api_key.txt`.\n\nFace Identity Check downloads its FaceNet weights (about 110 MB) the first time it runs."
    ],
    "widgets_values_named": {
-    "text": "## Models\n\nFibo 2 needs fibo2_dev_int8_convrot in `diffusion_models/` and qwen3vl_4b_bf16 in `text_encoders/`, both from [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0), and flux2-vae in `vae/` from [Comfy-Org/ERNIE-Image](https://huggingface.co/Comfy-Org/ERNIE-Image).\n\nThe prompt's vision model is qwen3.5_9b_w4a8_gptq in `text_encoders/`, from [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image). To use Claude instead, set provider to claude and put an API key in `ComfyUI/user/anthropic_api_key.txt`.\n\nFace Identity Check downloads its FaceNet weights (about 110 MB) the first time it runs."
+    "text": "## Models\n\nFibo 2 needs fibo2_dev_int8_convrot in `diffusion_models/`, qwen3vl_4b_bf16 in `text_encoders/` and flux2-vae in `vae/`, all from [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0).\n\nThe prompt's vision model is qwen3.5_9b_w4a8_gptq in `text_encoders/`, from [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image). To use Claude instead, set provider to claude and put an API key in `ComfyUI/user/anthropic_api_key.txt`.\n\nFace Identity Check downloads its FaceNet weights (about 110 MB) the first time it runs."
    },
    "color": "#432",
    "bgcolor": "#653"

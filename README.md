@@ -61,9 +61,9 @@ does the woman that Fibo painted out.
 
 ![The finished photo with a green box and a similarity score on each child's face](docs/images/face_check.jpg)
 
-The workflow needs Fibo 2 Dev and its text encoder from [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0),
-flux2-vae from [Comfy-Org/ERNIE-Image](https://huggingface.co/Comfy-Org/ERNIE-Image), and Qwen3.5 9B for the prompt
-from [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image). Its Models note says which folder each file
+The workflow needs Fibo 2 Dev, its text encoder and flux2-vae from
+[Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0), and Qwen3.5 9B for the prompt from
+[Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image). Its Models note says which folder each file
 goes in.
 
 ## Nodes
