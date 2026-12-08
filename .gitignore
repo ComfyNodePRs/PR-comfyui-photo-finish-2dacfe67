@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# keys and model weights stay out of the repo
+anthropic_api_key.txt
+*.pt
+*.safetensors
+tools/
