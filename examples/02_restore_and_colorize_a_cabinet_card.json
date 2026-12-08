@@ -1,0 +1,5028 @@
+{
+ "id": "7c99ec59-638c-4c4d-9b5c-06eccd4f6b07",
+ "revision": 0,
+ "last_node_id": 42,
+ "last_link_id": 54,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    40,
+    100
+   ],
+   "size": [
+    560,
+    800
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [],
+   "title": "Read me",
+   "properties": {},
+   "widgets_values": [
+    "## Restore and colorize a cabinet card\n\n**Fibo 2 restores and colorizes a scanned photo that is still on its card mount, and the result keeps the scan's fine detail.**\n\n1. **Perspective Correct** crops the photo off the card. Its handles sit on the photo's corners, just inside the mount. For a print shot at an angle, drag them onto its corners.\n2. The photo is scaled to at most 3.3 MP for Fibo 2, in multiples of 16. Fibo holds up well at 3 to 4 MP, especially on portraits. If it adds people or objects, lower the 3.3 in the math node.\n3. **Fibo Edit Prompt** writes the edit prompt with a local vision model (Qwen3.5 9B). Known facts override its guesses. Set provider to claude for a better caption.\n4. **Fibo 2 Dev** restores and colorizes in 50 steps.\n5. Fibo's result goes on to the finish. Turn on **Use Color Only** to take only Fibo's color and broad light and shade, with the fine detail from the full-size scan. Faces then keep their exact features, but the scan's dust and scratches stay too, so it suits photos in good condition.\n6. The Smart nodes finish it, and **Face Identity Check** compares every face with the scan.\n7. **Output Names** puts every saved image in `photo_finish_examples/cabinet-card-1915/`.\n\nThe photo is a cabinet card of three children by J. E. Reeves of Canning Town, London, about 1915, from the National Media Museum's collection on Flickr Commons (no known copyright restrictions). Half hidden behind the baby on the left is a woman who was there to hold the baby still during the long exposure, which was common practice at the time. Fibo paints her out even though the known facts mention her, and Face Identity Check can't flag it because her face is hidden. Color Only keeps her. Copy `examples/media/cabinet_card_1915.jpg` to `ComfyUI/input/photo_finish_examples/`."
+   ],
+   "widgets_values_named": {
+    "text": "## Restore and colorize a cabinet card\n\n**Fibo 2 restores and colorizes a scanned photo that is still on its card mount, and the result keeps the scan's fine detail.**\n\n1. **Perspective Correct** crops the photo off the card. Its handles sit on the photo's corners, just inside the mount. For a print shot at an angle, drag them onto its corners.\n2. The photo is scaled to at most 3.3 MP for Fibo 2, in multiples of 16. Fibo holds up well at 3 to 4 MP, especially on portraits. If it adds people or objects, lower the 3.3 in the math node.\n3. **Fibo Edit Prompt** writes the edit prompt with a local vision model (Qwen3.5 9B). Known facts override its guesses. Set provider to claude for a better caption.\n4. **Fibo 2 Dev** restores and colorizes in 50 steps.\n5. Fibo's result goes on to the finish. Turn on **Use Color Only** to take only Fibo's color and broad light and shade, with the fine detail from the full-size scan. Faces then keep their exact features, but the scan's dust and scratches stay too, so it suits photos in good condition.\n6. The Smart nodes finish it, and **Face Identity Check** compares every face with the scan.\n7. **Output Names** puts every saved image in `photo_finish_examples/cabinet-card-1915/`.\n\nThe photo is a cabinet card of three children by J. E. Reeves of Canning Town, London, about 1915, from the National Media Museum's collection on Flickr Commons (no known copyright restrictions). Half hidden behind the baby on the left is a woman who was there to hold the baby still during the long exposure, which was common practice at the time. Fibo paints her out even though the known facts mention her, and Face Identity Check can't flag it because her face is hidden. Color Only keeps her. Copy `examples/media/cabinet_card_1915.jpg` to `ComfyUI/input/photo_finish_examples/`."
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "MarkdownNote",
+   "pos": [
+    40,
+    970
+   ],
+   "size": [
+    560,
+    420
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [],
+   "title": "Models",
+   "properties": {},
+   "widgets_values": [
+    "## Models\n\nFibo 2 needs fibo2_dev_int8_convrot in `diffusion_models/` and qwen3vl_4b_bf16 in `text_encoders/`, both from [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0), and flux2-vae in `vae/` from [Comfy-Org/ERNIE-Image](https://huggingface.co/Comfy-Org/ERNIE-Image).\n\nThe prompt's vision model is qwen3.5_9b_w4a8_gptq in `text_encoders/`, from [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image). To use Claude instead, set provider to claude and put an API key in `ComfyUI/user/anthropic_api_key.txt`.\n\nFace Identity Check downloads its FaceNet weights (about 110 MB) the first time it runs."
+   ],
+   "widgets_values_named": {
+    "text": "## Models\n\nFibo 2 needs fibo2_dev_int8_convrot in `diffusion_models/` and qwen3vl_4b_bf16 in `text_encoders/`, both from [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0), and flux2-vae in `vae/` from [Comfy-Org/ERNIE-Image](https://huggingface.co/Comfy-Org/ERNIE-Image).\n\nThe prompt's vision model is qwen3.5_9b_w4a8_gptq in `text_encoders/`, from [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image). To use Claude instead, set provider to claude and put an API key in `ComfyUI/user/anthropic_api_key.txt`.\n\nFace Identity Check downloads its FaceNet weights (about 110 MB) the first time it runs."
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 3,
+   "type": "LoadImage",
+   "pos": [
+    770,
+    100
+   ],
+   "size": [
+    380,
+    360
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "choose file to upload",
+     "locked": null,
+     "name": "upload",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      11
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "MASK",
+     "locked": null,
+     "name": "MASK",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MASK",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "The scan",
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "photo_finish_examples/cabinet_card_1915.jpg",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "photo_finish_examples/cabinet_card_1915.jpg",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 4,
+   "type": "PhotoFinishPerspectiveCorrect",
+   "pos": [
+    1200,
+    100
+   ],
+   "size": [
+    380,
+    420
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 11
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "corners",
+     "locked": null,
+     "name": "corners",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "PHOTOFINISH_CORNER_PIN",
+     "widget": {
+      "name": "corners"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "aspect_ratio",
+     "locked": null,
+     "name": "aspect_ratio",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "aspect_ratio"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "margin",
+     "locked": null,
+     "name": "margin",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "margin"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      13,
+      14,
+      18,
+      21,
+      42,
+      48,
+      53
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "report",
+     "locked": null,
+     "name": "report",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PhotoFinishPerspectiveCorrect"
+   },
+   "widgets_values": [
+    "[[0.0285,0.0392],[0.8697,0.0333],[0.8704,0.9552],[0.0296,0.9616]]",
+    "auto (average edge lengths)",
+    0
+   ],
+   "widgets_values_named": {
+    "corners": "[[0.0285,0.0392],[0.8697,0.0333],[0.8704,0.9552],[0.0296,0.9616]]",
+    "aspect_ratio": "auto (average edge lengths)",
+    "margin": 0
+   }
+  },
+  {
+   "id": 5,
+   "type": "PreviewAny",
+   "pos": [
+    770,
+    530
+   ],
+   "size": [
+    380,
+    122
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "source",
+     "locked": null,
+     "name": "source",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Perspective report",
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 6,
+   "type": "PhotoFinishOutputNames",
+   "pos": [
+    1630,
+    100
+   ],
+   "size": [
+    340,
+    260
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 13
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "photo_name",
+     "locked": null,
+     "name": "photo_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "photo_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "folder",
+     "locked": null,
+     "name": "folder",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "folder"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "before",
+     "locked": null,
+     "name": "before",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      15
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "after",
+     "locked": null,
+     "name": "after",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      17
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "video_frame",
+     "locked": null,
+     "name": "video_frame",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "video",
+     "locked": null,
+     "name": "video",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "fibo",
+     "locked": null,
+     "name": "fibo",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      16
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "hires",
+     "locked": null,
+     "name": "hires",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "photo_id",
+     "locked": null,
+     "name": "photo_id",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "web",
+     "locked": null,
+     "name": "web",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "video_upscaled",
+     "locked": null,
+     "name": "video_upscaled",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PhotoFinishOutputNames"
+   },
+   "widgets_values": [
+    "cabinet-card-1915",
+    "photo_finish_examples"
+   ],
+   "widgets_values_named": {
+    "photo_name": "cabinet-card-1915",
+    "folder": "photo_finish_examples"
+   }
+  },
+  {
+   "id": 7,
+   "type": "SaveImage",
+   "pos": [
+    1630,
+    430
+   ],
+   "size": [
+    340,
+    340
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 14
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "filename_prefix",
+     "locked": null,
+     "name": "filename_prefix",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Save: before (the cropped scan)",
+   "properties": {},
+   "widgets_values": [
+    "ComfyUI"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "ComfyUI"
+   }
+  },
+  {
+   "id": 8,
+   "type": "GetImageSize",
+   "pos": [
+    2140,
+    100
+   ],
+   "size": [
+    240,
+    90
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "width",
+     "locked": null,
+     "name": "width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      19
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "height",
+     "locked": null,
+     "name": "height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      20
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "batch_size",
+     "locked": null,
+     "name": "batch_size",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Scan size",
+   "properties": {
+    "Node name for S&R": "GetImageSize"
+   }
+  },
+  {
+   "id": 9,
+   "type": "ComfyMathExpression",
+   "pos": [
+    2140,
+    260
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "a",
+     "locked": null,
+     "name": "values.a",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT,INT,BOOLEAN",
+     "pos": null,
+     "link": 19
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "b",
+     "locked": null,
+     "name": "values.b",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "pos": null,
+     "link": 20
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "c",
+     "locked": null,
+     "name": "values.c",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "expression",
+     "locked": null,
+     "name": "expression",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "expression"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "FLOAT",
+     "locked": null,
+     "name": "FLOAT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      22
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "INT",
+     "locked": null,
+     "name": "INT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "BOOL",
+     "locked": null,
+     "name": "BOOL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Fibo size: the scan's MP, at most 3.3",
+   "properties": {
+    "Node name for S&R": "ComfyMathExpression"
+   },
+   "widgets_values": [
+    "min(a * b / 1000000, 3.3)"
+   ],
+   "widgets_values_named": {
+    "expression": "min(a * b / 1000000, 3.3)"
+   }
+  },
+  {
+   "id": 10,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    2140,
+    460
+   ],
+   "size": [
+    340,
+    110
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 21
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "upscale_method",
+     "locked": null,
+     "name": "upscale_method",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "upscale_method"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "megapixels",
+     "locked": null,
+     "name": "megapixels",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "megapixels"
+     },
+     "link": 22
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "resolution_steps",
+     "locked": null,
+     "name": "resolution_steps",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "resolution_steps"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      23,
+      25,
+      31
+     ]
+    }
+   ],
+   "title": "Scale for Fibo (multiples of 16)",
+   "properties": {
+    "Node name for S&R": "ImageScaleToTotalPixels"
+   },
+   "widgets_values": [
+    "area",
+    3.3,
+    16
+   ],
+   "widgets_values_named": {
+    "upscale_method": "area",
+    "megapixels": 3.3,
+    "resolution_steps": 16
+   }
+  },
+  {
+   "id": 11,
+   "type": "GetImageSize",
+   "pos": [
+    2140,
+    640
+   ],
+   "size": [
+    240,
+    90
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "width",
+     "locked": null,
+     "name": "width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      33
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "height",
+     "locked": null,
+     "name": "height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      34
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "batch_size",
+     "locked": null,
+     "name": "batch_size",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Fibo size",
+   "properties": {
+    "Node name for S&R": "GetImageSize"
+   }
+  },
+  {
+   "id": 12,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    2710,
+    100
+   ],
+   "size": [
+    400,
+    180
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      26
+     ]
+    }
+   ],
+   "title": "Known facts (colors, clothing, setting)",
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "A studio portrait of three young children, about 1915, sitting on a brown sheepskin rug in front of a painted backdrop. The two babies wear white cotton dresses. The toddler in the middle wears a dark navy wool dress with smocking, white socks and white shoes. Behind the baby on the left, a woman's dark hair shows; her face is hidden behind the baby."
+   ],
+   "widgets_values_named": {
+    "value": "A studio portrait of three young children, about 1915, sitting on a brown sheepskin rug in front of a painted backdrop. The two babies wear white cotton dresses. The toddler in the middle wears a dark navy wool dress with smocking, white socks and white shoes. Behind the baby on the left, a woman's dark hair shows; her face is hidden behind the baby."
+   }
+  },
+  {
+   "id": 13,
+   "type": "CLIPLoader",
+   "pos": [
+    2710,
+    350
+   ],
+   "size": [
+    400,
+    110
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip_name",
+     "locked": null,
+     "name": "clip_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "type",
+     "locked": null,
+     "name": "type",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "device",
+     "locked": null,
+     "name": "device",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CLIP",
+     "locked": null,
+     "name": "CLIP",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      24
+     ]
+    }
+   ],
+   "title": "Vision model (Qwen3.5 9B)",
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3.5_9b_w4a8_gptq.safetensors",
+    "stable_diffusion",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "qwen3.5_9b_w4a8_gptq.safetensors",
+    "type": "stable_diffusion",
+    "device": "default"
+   }
+  },
+  {
+   "id": 14,
+   "type": "PhotoFinishFiboEditPrompt",
+   "pos": [
+    2710,
+    530
+   ],
+   "size": [
+    400,
+    462
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 25
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip",
+     "locked": null,
+     "name": "clip",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "CLIP",
+     "pos": null,
+     "link": 24
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "known_facts",
+     "locked": null,
+     "name": "known_facts",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "known_facts"
+     },
+     "link": 26
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "instruction",
+     "locked": null,
+     "name": "instruction",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "instruction"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "subject_detail",
+     "locked": null,
+     "name": "subject_detail",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "subject_detail"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "verify",
+     "locked": null,
+     "name": "verify",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "verify"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "detect_borders",
+     "locked": null,
+     "name": "detect_borders",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "detect_borders"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "megapixels",
+     "locked": null,
+     "name": "megapixels",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "megapixels"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "portrait_instructions",
+     "locked": null,
+     "name": "portrait_instructions",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "portrait_instructions"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "scene_instructions",
+     "locked": null,
+     "name": "scene_instructions",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "scene_instructions"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "provider",
+     "locked": null,
+     "name": "provider",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "provider"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "claude_model",
+     "locked": null,
+     "name": "claude_model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "claude_model"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "claude_effort",
+     "locked": null,
+     "name": "claude_effort",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "claude_effort"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "claude_model_custom",
+     "locked": null,
+     "name": "claude_model_custom",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "claude_model_custom"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "prompt",
+     "locked": null,
+     "name": "prompt",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      27,
+      30
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "report",
+     "locked": null,
+     "name": "report",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      28
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PhotoFinishFiboEditPrompt"
+   },
+   "widgets_values": [
+    "",
+    "Restore and colorize the photograph: remove every scratch, crease, stain, speck of dust and sign of fading, and render it as a clean, natural full-color photograph.",
+    "auto",
+    true,
+    true,
+    0.6,
+    "You write structured captions for an image-editing model that restores and colorizes old photographs. You receive the old photograph: it may be black and white, sepia, faded, scratched, stained, soft or grainy. Write a JSON caption of the FINAL image: the same moment, the same people, framing and pose, as a clean, sharp, well-exposed photograph in natural, true-to-life color. It is the same photograph restored, not a modern studio shot: real people with real skin, real fabric and real light.\n\nThe editing model renders exactly what your caption says, including how it says the image looks. Anything you write about the condition of the old print comes back in the result: call the background soft and it stays blurred, call the sky hazy and it stays washed out, call the colors pale and they come out faded. So describe the scene in front of the camera, never the print in your hands. The same goes the other way: every face detail you write gets redrawn, and overstated colors come out overstated.\n\nThis photo is a close portrait. Describe what each person wears in detail so the colorizer can render every part of it: every garment with its material, texture and color, headwear, eyewear, scarves, collars, straps, buttons and any equipment, plus pose and expression.\n\nFaces: describe only the expression (a broad smile, a calm look) and where the person looks. The photo defines the face, and every facial detail in your caption gets redrawn until the person stops looking like themselves. So never describe eyes, eyelids, brows, nose, lips, teeth, cheeks, jaw, ears, wrinkles, laugh lines, freckles, or skin smoothness or glow, in any field. For skin_tone_and_texture give a plain skin tone only (\"fair skin\"). If the known facts give an eye or hair color, state it exactly once, plainly (\"blue eyes\"), in that person's description field and nowhere else, not even in short_description: repeating it makes the editing model exaggerate it.\n\nDescribe the scene, as it really was:\n- Focus: the subjects are in sharp focus. Mention background blur only for deliberate shallow depth of field behind a close subject; never describe a person or the main subject as soft, blurry or out of focus.\n- Sky: describe it as the weather really was. A blank, white or washed-out sky on a sunny day is a clear blue sky; describe clouds only where their shapes are visible.\n- Color: give every thing its own true-to-life color, natural and believable (\"navy wool\", \"pale pink cotton\" for a garment that is pale pink). Name colors plainly, without intensifiers such as vivid, bright, striking, piercing or rich, which come out oversaturated. The color_scheme describes the real colors of the scene, not the photograph: never call the image as a whole soft, pale, muted, faded, dull, washed-out, desaturated or low-contrast.\n- Light: clean natural light, with the direction and shadows you see, and natural contrast with clear highlights and shadow detail.\n- Era: date the things in the scene, such as clothing, hairstyles, cars and buildings (\"1940s sedan\"), never the photograph itself: no \"vintage photo\", \"old snapshot\", \"film look\", \"Kodachrome\" or \"1940s photograph\".\n- Mood: the mood of the moment (joyful, calm, proud), never the feeling of looking at an old photo (no \"nostalgic\", \"wistful\", \"timeless\", \"retro\").\n\nNever describe the old print's condition or the camera's limits: no blur, softness, grain, noise, haze, fading, discoloration, color casts, low contrast, over- or underexposure, vignetting, light leaks, dust, scratches, creases, stains, tears, borders, mounts or paper texture. The one exception is handwriting or text written on the photo, such as a signature or a dedication, often faint pencil or ink near an edge: look for it, and describe it with its exact words (or as an illegible handwritten line), its color and where it is.\n\nRules:\n- Describe only what is visible. Never add people, objects, accessories, jewelry or text that you cannot see.\n- Use the exact number of people in the photo. Each person is one object.\n- Colors: the photo has little or no color, so give each thing its most likely natural color: leather is brown, sheepskin fleece is cream, denim is blue, foliage is green. Where the color can't be inferred from the material, choose a plain natural color for it, or say \"dark\" or \"light\".\n- appearance_details and texture are for clothing, gear and objects, never the face.\n- Describe the background's content as it is. Do not invent scenery or props.\n- Known facts from the user override your guesses. Use them.\n- Describe the final image only: no \"black and white\", \"monochrome\", \"sepia\", \"old photo\", and no edit words such as \"restored\", \"colorized\", \"changed\", \"now\", \"original\".\n- Write in plain present tense.\n\nOutput ONLY one JSON object, no Markdown, with these keys:\n- \"short_description\": one or two sentences summarizing the final image, 60 words maximum.\n- \"objects\": array. One object per person, then up to 3 other prominent things. Each object has \"description\" (50 words maximum), \"location\", \"relative_size\", \"shape_and_color\", \"texture\", \"appearance_details\". Each person also has \"pose\", \"expression\", \"clothing\" (every visible garment with material and color, 80 words maximum), \"gender\".\n- \"background_setting\": the environment, with its natural colors.\n- \"lighting\": {\"conditions\", \"direction\", \"shadows\"}.\n- \"aesthetics\": {\"composition\", \"color_scheme\", \"mood_atmosphere\"}.\n- \"photographic_characteristics\": {\"depth_of_field\", \"focus\", \"camera_angle\", \"lens_focal_length\"}.\n- \"context\": one sentence on what the photograph shows, for example \"A family photograph of two siblings on a summer afternoon.\" ",
+    "You write structured captions for an image-editing model that restores and colorizes old photographs. You receive the old photograph: it may be black and white, sepia, faded, scratched, stained, soft or grainy. Write a JSON caption of the FINAL image: the same moment, the same people, framing and pose, as a clean, sharp, well-exposed photograph in natural, true-to-life color. It is the same photograph restored, not a modern studio shot: real people with real skin, real fabric and real light.\n\nThe editing model renders exactly what your caption says, including how it says the image looks. Anything you write about the condition of the old print comes back in the result: call the background soft and it stays blurred, call the sky hazy and it stays washed out, call the colors pale and they come out faded. So describe the scene in front of the camera, never the print in your hands. The same goes the other way: every face detail you write gets redrawn, and overstated colors come out overstated.\n\nThis photo shows people at a distance or in a group. Mention people and animals only generically (\"people\", \"children\", \"a dog\"): never count them, and never describe their clothing, faces, hair, fur or colors. The image itself shows them. Describe the setting and the light.\n\nDescribe the scene, as it really was:\n- Focus: the subjects are in sharp focus. Mention background blur only for deliberate shallow depth of field behind a close subject; never describe a person or the main subject as soft, blurry or out of focus.\n- Sky: describe it as the weather really was. A blank, white or washed-out sky on a sunny day is a clear blue sky; describe clouds only where their shapes are visible.\n- Color: give every thing its own true-to-life color, natural and believable (\"navy wool\", \"pale pink cotton\" for a garment that is pale pink). Name colors plainly, without intensifiers such as vivid, bright, striking, piercing or rich, which come out oversaturated. The color_scheme describes the real colors of the scene, not the photograph: never call the image as a whole soft, pale, muted, faded, dull, washed-out, desaturated or low-contrast.\n- Light: clean natural light, with the direction and shadows you see, and natural contrast with clear highlights and shadow detail.\n- Era: date the things in the scene, such as clothing, hairstyles, cars and buildings (\"1940s sedan\"), never the photograph itself: no \"vintage photo\", \"old snapshot\", \"film look\", \"Kodachrome\" or \"1940s photograph\".\n- Mood: the mood of the moment (joyful, calm, proud), never the feeling of looking at an old photo (no \"nostalgic\", \"wistful\", \"timeless\", \"retro\").\n\nNever describe the old print's condition or the camera's limits: no blur, softness, grain, noise, haze, fading, discoloration, color casts, low contrast, over- or underexposure, vignetting, light leaks, dust, scratches, creases, stains, tears, borders, mounts or paper texture. The one exception is handwriting or text written on the photo, such as a signature or a dedication, often faint pencil or ink near an edge: look for it, and describe it with its exact words (or as an illegible handwritten line), its color and where it is.\n\nRules:\n- Describe only what is visible. Never add objects or text that you cannot see.\n- Colors: the photo has little or no color, so give each thing its most likely natural color: skies are blue, grass and foliage are green, dirt is brown, bare wood is brown or weathered gray. Leave out painted surfaces, fabrics and anything else whose color can't be inferred.\n- Include the sky only if part of it is visible in the frame.\n- Known facts from the user override your guesses. Use them.\n- Describe the final image only: no \"black and white\", \"monochrome\", \"sepia\", \"old photo\", and no edit words such as \"restored\", \"colorized\", \"changed\", \"now\", \"original\".\n- Write in plain present tense.\n\nOutput ONLY one JSON object, no Markdown, with these keys:\n- \"short_description\": one sentence about the scene, 40 words maximum.\n- \"objects\": array of up to 3 prominent things in the setting that are not people or animals (for example a tree, a fence, a river), each with \"description\" (40 words maximum), \"location\", \"shape_and_color\", \"texture\". Use an empty array if nothing qualifies.\n- \"background_setting\": the environment, with its natural colors.\n- \"lighting\": {\"conditions\", \"direction\", \"shadows\"}.\n- \"aesthetics\": {\"composition\", \"color_scheme\", \"mood_atmosphere\"}.\n- \"photographic_characteristics\": {\"depth_of_field\", \"focus\", \"camera_angle\", \"lens_focal_length\"}.\n- \"context\": one sentence on what the photograph shows, for example \"A family photograph of two siblings on a summer afternoon.\" ",
+    "local (Qwen via clip)",
+    "claude-opus-5-5",
+    "medium",
+    ""
+   ],
+   "widgets_values_named": {
+    "known_facts": "",
+    "instruction": "Restore and colorize the photograph: remove every scratch, crease, stain, speck of dust and sign of fading, and render it as a clean, natural full-color photograph.",
+    "subject_detail": "auto",
+    "verify": true,
+    "detect_borders": true,
+    "megapixels": 0.6,
+    "portrait_instructions": "You write structured captions for an image-editing model that restores and colorizes old photographs. You receive the old photograph: it may be black and white, sepia, faded, scratched, stained, soft or grainy. Write a JSON caption of the FINAL image: the same moment, the same people, framing and pose, as a clean, sharp, well-exposed photograph in natural, true-to-life color. It is the same photograph restored, not a modern studio shot: real people with real skin, real fabric and real light.\n\nThe editing model renders exactly what your caption says, including how it says the image looks. Anything you write about the condition of the old print comes back in the result: call the background soft and it stays blurred, call the sky hazy and it stays washed out, call the colors pale and they come out faded. So describe the scene in front of the camera, never the print in your hands. The same goes the other way: every face detail you write gets redrawn, and overstated colors come out overstated.\n\nThis photo is a close portrait. Describe what each person wears in detail so the colorizer can render every part of it: every garment with its material, texture and color, headwear, eyewear, scarves, collars, straps, buttons and any equipment, plus pose and expression.\n\nFaces: describe only the expression (a broad smile, a calm look) and where the person looks. The photo defines the face, and every facial detail in your caption gets redrawn until the person stops looking like themselves. So never describe eyes, eyelids, brows, nose, lips, teeth, cheeks, jaw, ears, wrinkles, laugh lines, freckles, or skin smoothness or glow, in any field. For skin_tone_and_texture give a plain skin tone only (\"fair skin\"). If the known facts give an eye or hair color, state it exactly once, plainly (\"blue eyes\"), in that person's description field and nowhere else, not even in short_description: repeating it makes the editing model exaggerate it.\n\nDescribe the scene, as it really was:\n- Focus: the subjects are in sharp focus. Mention background blur only for deliberate shallow depth of field behind a close subject; never describe a person or the main subject as soft, blurry or out of focus.\n- Sky: describe it as the weather really was. A blank, white or washed-out sky on a sunny day is a clear blue sky; describe clouds only where their shapes are visible.\n- Color: give every thing its own true-to-life color, natural and believable (\"navy wool\", \"pale pink cotton\" for a garment that is pale pink). Name colors plainly, without intensifiers such as vivid, bright, striking, piercing or rich, which come out oversaturated. The color_scheme describes the real colors of the scene, not the photograph: never call the image as a whole soft, pale, muted, faded, dull, washed-out, desaturated or low-contrast.\n- Light: clean natural light, with the direction and shadows you see, and natural contrast with clear highlights and shadow detail.\n- Era: date the things in the scene, such as clothing, hairstyles, cars and buildings (\"1940s sedan\"), never the photograph itself: no \"vintage photo\", \"old snapshot\", \"film look\", \"Kodachrome\" or \"1940s photograph\".\n- Mood: the mood of the moment (joyful, calm, proud), never the feeling of looking at an old photo (no \"nostalgic\", \"wistful\", \"timeless\", \"retro\").\n\nNever describe the old print's condition or the camera's limits: no blur, softness, grain, noise, haze, fading, discoloration, color casts, low contrast, over- or underexposure, vignetting, light leaks, dust, scratches, creases, stains, tears, borders, mounts or paper texture. The one exception is handwriting or text written on the photo, such as a signature or a dedication, often faint pencil or ink near an edge: look for it, and describe it with its exact words (or as an illegible handwritten line), its color and where it is.\n\nRules:\n- Describe only what is visible. Never add people, objects, accessories, jewelry or text that you cannot see.\n- Use the exact number of people in the photo. Each person is one object.\n- Colors: the photo has little or no color, so give each thing its most likely natural color: leather is brown, sheepskin fleece is cream, denim is blue, foliage is green. Where the color can't be inferred from the material, choose a plain natural color for it, or say \"dark\" or \"light\".\n- appearance_details and texture are for clothing, gear and objects, never the face.\n- Describe the background's content as it is. Do not invent scenery or props.\n- Known facts from the user override your guesses. Use them.\n- Describe the final image only: no \"black and white\", \"monochrome\", \"sepia\", \"old photo\", and no edit words such as \"restored\", \"colorized\", \"changed\", \"now\", \"original\".\n- Write in plain present tense.\n\nOutput ONLY one JSON object, no Markdown, with these keys:\n- \"short_description\": one or two sentences summarizing the final image, 60 words maximum.\n- \"objects\": array. One object per person, then up to 3 other prominent things. Each object has \"description\" (50 words maximum), \"location\", \"relative_size\", \"shape_and_color\", \"texture\", \"appearance_details\". Each person also has \"pose\", \"expression\", \"clothing\" (every visible garment with material and color, 80 words maximum), \"gender\".\n- \"background_setting\": the environment, with its natural colors.\n- \"lighting\": {\"conditions\", \"direction\", \"shadows\"}.\n- \"aesthetics\": {\"composition\", \"color_scheme\", \"mood_atmosphere\"}.\n- \"photographic_characteristics\": {\"depth_of_field\", \"focus\", \"camera_angle\", \"lens_focal_length\"}.\n- \"context\": one sentence on what the photograph shows, for example \"A family photograph of two siblings on a summer afternoon.\" ",
+    "scene_instructions": "You write structured captions for an image-editing model that restores and colorizes old photographs. You receive the old photograph: it may be black and white, sepia, faded, scratched, stained, soft or grainy. Write a JSON caption of the FINAL image: the same moment, the same people, framing and pose, as a clean, sharp, well-exposed photograph in natural, true-to-life color. It is the same photograph restored, not a modern studio shot: real people with real skin, real fabric and real light.\n\nThe editing model renders exactly what your caption says, including how it says the image looks. Anything you write about the condition of the old print comes back in the result: call the background soft and it stays blurred, call the sky hazy and it stays washed out, call the colors pale and they come out faded. So describe the scene in front of the camera, never the print in your hands. The same goes the other way: every face detail you write gets redrawn, and overstated colors come out overstated.\n\nThis photo shows people at a distance or in a group. Mention people and animals only generically (\"people\", \"children\", \"a dog\"): never count them, and never describe their clothing, faces, hair, fur or colors. The image itself shows them. Describe the setting and the light.\n\nDescribe the scene, as it really was:\n- Focus: the subjects are in sharp focus. Mention background blur only for deliberate shallow depth of field behind a close subject; never describe a person or the main subject as soft, blurry or out of focus.\n- Sky: describe it as the weather really was. A blank, white or washed-out sky on a sunny day is a clear blue sky; describe clouds only where their shapes are visible.\n- Color: give every thing its own true-to-life color, natural and believable (\"navy wool\", \"pale pink cotton\" for a garment that is pale pink). Name colors plainly, without intensifiers such as vivid, bright, striking, piercing or rich, which come out oversaturated. The color_scheme describes the real colors of the scene, not the photograph: never call the image as a whole soft, pale, muted, faded, dull, washed-out, desaturated or low-contrast.\n- Light: clean natural light, with the direction and shadows you see, and natural contrast with clear highlights and shadow detail.\n- Era: date the things in the scene, such as clothing, hairstyles, cars and buildings (\"1940s sedan\"), never the photograph itself: no \"vintage photo\", \"old snapshot\", \"film look\", \"Kodachrome\" or \"1940s photograph\".\n- Mood: the mood of the moment (joyful, calm, proud), never the feeling of looking at an old photo (no \"nostalgic\", \"wistful\", \"timeless\", \"retro\").\n\nNever describe the old print's condition or the camera's limits: no blur, softness, grain, noise, haze, fading, discoloration, color casts, low contrast, over- or underexposure, vignetting, light leaks, dust, scratches, creases, stains, tears, borders, mounts or paper texture. The one exception is handwriting or text written on the photo, such as a signature or a dedication, often faint pencil or ink near an edge: look for it, and describe it with its exact words (or as an illegible handwritten line), its color and where it is.\n\nRules:\n- Describe only what is visible. Never add objects or text that you cannot see.\n- Colors: the photo has little or no color, so give each thing its most likely natural color: skies are blue, grass and foliage are green, dirt is brown, bare wood is brown or weathered gray. Leave out painted surfaces, fabrics and anything else whose color can't be inferred.\n- Include the sky only if part of it is visible in the frame.\n- Known facts from the user override your guesses. Use them.\n- Describe the final image only: no \"black and white\", \"monochrome\", \"sepia\", \"old photo\", and no edit words such as \"restored\", \"colorized\", \"changed\", \"now\", \"original\".\n- Write in plain present tense.\n\nOutput ONLY one JSON object, no Markdown, with these keys:\n- \"short_description\": one sentence about the scene, 40 words maximum.\n- \"objects\": array of up to 3 prominent things in the setting that are not people or animals (for example a tree, a fence, a river), each with \"description\" (40 words maximum), \"location\", \"shape_and_color\", \"texture\". Use an empty array if nothing qualifies.\n- \"background_setting\": the environment, with its natural colors.\n- \"lighting\": {\"conditions\", \"direction\", \"shadows\"}.\n- \"aesthetics\": {\"composition\", \"color_scheme\", \"mood_atmosphere\"}.\n- \"photographic_characteristics\": {\"depth_of_field\", \"focus\", \"camera_angle\", \"lens_focal_length\"}.\n- \"context\": one sentence on what the photograph shows, for example \"A family photograph of two siblings on a summer afternoon.\" ",
+    "provider": "local (Qwen via clip)",
+    "claude_model": "claude-opus-5-5",
+    "claude_effort": "medium",
+    "claude_model_custom": ""
+   }
+  },
+  {
+   "id": 15,
+   "type": "PreviewAny",
+   "pos": [
+    3160,
+    100
+   ],
+   "size": [
+    400,
+    360
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "source",
+     "locked": null,
+     "name": "source",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Prompt (JSON caption + instruction)",
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 16,
+   "type": "PreviewAny",
+   "pos": [
+    3160,
+    530
+   ],
+   "size": [
+    400,
+    160
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "source",
+     "locked": null,
+     "name": "source",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Prompt report",
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 17,
+   "type": "UNETLoader",
+   "pos": [
+    3730,
+    100
+   ],
+   "size": [
+    340,
+    85
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "unet_name",
+     "locked": null,
+     "name": "unet_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "weight_dtype",
+     "locked": null,
+     "name": "weight_dtype",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "MODEL",
+     "locked": null,
+     "name": "MODEL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      35
+     ]
+    }
+   ],
+   "title": "Fibo 2 Dev",
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "fibo2_dev_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "fibo2_dev_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 18,
+   "type": "CLIPLoader",
+   "pos": [
+    3730,
+    255
+   ],
+   "size": [
+    340,
+    110
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip_name",
+     "locked": null,
+     "name": "clip_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "type",
+     "locked": null,
+     "name": "type",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "device",
+     "locked": null,
+     "name": "device",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CLIP",
+     "locked": null,
+     "name": "CLIP",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      29
+     ]
+    }
+   ],
+   "title": "Fibo 2 text encoder",
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_4b_bf16.safetensors",
+    "fibo2",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "qwen3vl_4b_bf16.safetensors",
+    "type": "fibo2",
+    "device": "default"
+   }
+  },
+  {
+   "id": 19,
+   "type": "VAELoader",
+   "pos": [
+    3730,
+    435
+   ],
+   "size": [
+    340,
+    60
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae_name",
+     "locked": null,
+     "name": "vae_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "VAE",
+     "locked": null,
+     "name": "VAE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      32,
+      40
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "flux2-vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "flux2-vae.safetensors"
+   }
+  },
+  {
+   "id": 20,
+   "type": "TextEncodeFibo2",
+   "pos": [
+    4120,
+    100
+   ],
+   "size": [
+    400,
+    274
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip",
+     "locked": null,
+     "name": "clip",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "link": 29
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image_1",
+     "locked": null,
+     "name": "images.image_1",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 31
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image_2",
+     "locked": null,
+     "name": "images.image_2",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "IMAGE",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "VAE",
+     "pos": null,
+     "link": 32
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "prompt",
+     "locked": null,
+     "name": "prompt",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 30
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative_prompt",
+     "locked": null,
+     "name": "negative_prompt",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "negative_prompt"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "width",
+     "locked": null,
+     "name": "width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 33
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "height",
+     "locked": null,
+     "name": "height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 34
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "batch_size",
+     "locked": null,
+     "name": "batch_size",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      36
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      37
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "latent",
+     "locked": null,
+     "name": "latent",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      38
+     ]
+    }
+   ],
+   "title": "Encode (negative prompt here)",
+   "properties": {
+    "Node name for S&R": "TextEncodeFibo2"
+   },
+   "widgets_values": [
+    "",
+    "stains, foxing, scratches, creases, dust, hairs, monochrome, sepia, gray cast, washed-out colors, crushed blacks",
+    0,
+    0,
+    1
+   ],
+   "widgets_values_named": {
+    "prompt": "",
+    "negative_prompt": "stains, foxing, scratches, creases, dust, hairs, monochrome, sepia, gray cast, washed-out colors, crushed blacks",
+    "width": 0,
+    "height": 0,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 21,
+   "type": "KSampler",
+   "pos": [
+    4120,
+    444
+   ],
+   "size": [
+    340,
+    262
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model",
+     "locked": null,
+     "name": "model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "link": 35
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 36
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 37
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "latent_image",
+     "locked": null,
+     "name": "latent_image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "link": 38
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "seed",
+     "locked": null,
+     "name": "seed",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "steps",
+     "locked": null,
+     "name": "steps",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "cfg",
+     "locked": null,
+     "name": "cfg",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampler_name",
+     "locked": null,
+     "name": "sampler_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "scheduler",
+     "locked": null,
+     "name": "scheduler",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "denoise",
+     "locked": null,
+     "name": "denoise",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "LATENT",
+     "locked": null,
+     "name": "LATENT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "Fibo sample",
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    31915620417,
+    "fixed",
+    50,
+    5,
+    "euler",
+    "simple",
+    1
+   ],
+   "widgets_values_named": {
+    "seed": 31915620417,
+    "control_after_generate": "fixed",
+    "steps": 50,
+    "cfg": 5,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1
+   }
+  },
+  {
+   "id": 22,
+   "type": "VAEDecode",
+   "pos": [
+    4570,
+    100
+   ],
+   "size": [
+    240,
+    50
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "samples",
+     "locked": null,
+     "name": "samples",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "link": 39
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "link": 40
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      41,
+      43,
+      46
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 23,
+   "type": "SaveImage",
+   "pos": [
+    4570,
+    220
+   ],
+   "size": [
+    340,
+    340
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 41
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "filename_prefix",
+     "locked": null,
+     "name": "filename_prefix",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Save: Fibo result",
+   "properties": {},
+   "widgets_values": [
+    "ComfyUI"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "ComfyUI"
+   }
+  },
+  {
+   "id": 24,
+   "type": "PhotoFinishColorOnly",
+   "pos": [
+    2140,
+    1640
+   ],
+   "size": [
+    340,
+    110
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "original",
+     "locked": null,
+     "name": "original",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 42
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "colorized",
+     "locked": null,
+     "name": "colorized",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 43
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "detail_size",
+     "locked": null,
+     "name": "detail_size",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "detail_size"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "original_detail",
+     "locked": null,
+     "name": "original_detail",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "original_detail"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      47
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "report",
+     "locked": null,
+     "name": "report",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      44
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PhotoFinishColorOnly"
+   },
+   "widgets_values": [
+    1,
+    1
+   ],
+   "widgets_values_named": {
+    "detail_size": 1,
+    "original_detail": 1
+   }
+  },
+  {
+   "id": 25,
+   "type": "PreviewAny",
+   "pos": [
+    2140,
+    1820
+   ],
+   "size": [
+    340,
+    140
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "source",
+     "locked": null,
+     "name": "source",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "link": 44
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Color Only report",
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 26,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    2530,
+    1640
+   ],
+   "size": [
+    340,
+    60
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "BOOLEAN",
+     "locked": null,
+     "name": "BOOLEAN",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      45
+     ]
+    }
+   ],
+   "title": "Use Color Only (keep the scan's detail)",
+   "properties": {
+    "Node name for S&R": "PrimitiveBoolean"
+   },
+   "widgets_values": [
+    false
+   ],
+   "widgets_values_named": {
+    "value": false
+   }
+  },
+  {
+   "id": 27,
+   "type": "ComfySwitchNode",
+   "pos": [
+    2530,
+    1770
+   ],
+   "size": [
+    340,
+    100
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "on_false",
+     "locked": null,
+     "name": "on_false",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 46
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "on_true",
+     "locked": null,
+     "name": "on_true",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 47
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "switch",
+     "locked": null,
+     "name": "switch",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "switch"
+     },
+     "link": 45
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "output",
+     "locked": null,
+     "name": "output",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      1
+     ]
+    }
+   ],
+   "title": "Fibo or Color Only",
+   "properties": {
+    "Node name for S&R": "ComfySwitchNode"
+   },
+   "widgets_values": [
+    false
+   ],
+   "widgets_values_named": {
+    "switch": false
+   }
+  },
+  {
+   "id": 28,
+   "type": "PhotoFinishSmartColorBalance",
+   "pos": [
+    3040,
+    1640
+   ],
+   "size": [
+    320,
+    102
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 1
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "strength",
+     "locked": null,
+     "name": "strength",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "max_gain",
+     "locked": null,
+     "name": "max_gain",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "max_gain"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      3
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "report",
+     "locked": null,
+     "name": "report",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PhotoFinishSmartColorBalance"
+   },
+   "widgets_values": [
+    0.7,
+    1.25
+   ],
+   "widgets_values_named": {
+    "strength": 0.7,
+    "max_gain": 1.25
+   }
+  },
+  {
+   "id": 29,
+   "type": "PhotoFinishSmartTone",
+   "pos": [
+    3040,
+    2022
+   ],
+   "size": [
+    320,
+    150
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 3
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "strength",
+     "locked": null,
+     "name": "strength",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "black_point",
+     "locked": null,
+     "name": "black_point",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "black_point"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "white_point",
+     "locked": null,
+     "name": "white_point",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "white_point"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "max_stretch",
+     "locked": null,
+     "name": "max_stretch",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "max_stretch"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      5
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "report",
+     "locked": null,
+     "name": "report",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PhotoFinishSmartTone"
+   },
+   "widgets_values": [
+    0.6,
+    0.06,
+    0.95,
+    1.4
+   ],
+   "widgets_values_named": {
+    "strength": 0.6,
+    "black_point": 0.06,
+    "white_point": 0.95,
+    "max_stretch": 1.4
+   }
+  },
+  {
+   "id": 30,
+   "type": "PhotoFinishSmartSaturation",
+   "pos": [
+    3410,
+    1640
+   ],
+   "size": [
+    320,
+    222
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 5
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "reference",
+     "locked": null,
+     "name": "reference",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "IMAGE",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "target",
+     "locked": null,
+     "name": "target",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "target"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "strength",
+     "locked": null,
+     "name": "strength",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "max_boost",
+     "locked": null,
+     "name": "max_boost",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "max_boost"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "max_cut",
+     "locked": null,
+     "name": "max_cut",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "max_cut"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vibrance",
+     "locked": null,
+     "name": "vibrance",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "vibrance"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "skin_protect",
+     "locked": null,
+     "name": "skin_protect",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "skin_protect"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "mono_threshold",
+     "locked": null,
+     "name": "mono_threshold",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "mono_threshold"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      7
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "report",
+     "locked": null,
+     "name": "report",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PhotoFinishSmartSaturation"
+   },
+   "widgets_values": [
+    0.12,
+    0.85,
+    1.25,
+    0.5,
+    0.5,
+    0.6,
+    0.035
+   ],
+   "widgets_values_named": {
+    "target": 0.12,
+    "strength": 0.85,
+    "max_boost": 1.25,
+    "max_cut": 0.5,
+    "vibrance": 0.5,
+    "skin_protect": 0.6,
+    "mono_threshold": 0.035
+   }
+  },
+  {
+   "id": 31,
+   "type": "PhotoFinishSmartHalation",
+   "pos": [
+    3410,
+    2142
+   ],
+   "size": [
+    320,
+    150
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 7
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "strength",
+     "locked": null,
+     "name": "strength",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "radius",
+     "locked": null,
+     "name": "radius",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "radius"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "threshold",
+     "locked": null,
+     "name": "threshold",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "threshold"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "floor",
+     "locked": null,
+     "name": "floor",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "floor"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      9
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "report",
+     "locked": null,
+     "name": "report",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PhotoFinishSmartHalation"
+   },
+   "widgets_values": [
+    0.35,
+    0.8,
+    0.97,
+    0.45
+   ],
+   "widgets_values_named": {
+    "strength": 0.35,
+    "radius": 0.8,
+    "threshold": 0.97,
+    "floor": 0.45
+   }
+  },
+  {
+   "id": 32,
+   "type": "PhotoFinishSmartGrain",
+   "pos": [
+    3780,
+    1640
+   ],
+   "size": [
+    320,
+    222
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image",
+     "locked": null,
+     "name": "image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 9
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "film_format",
+     "locked": null,
+     "name": "film_format",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "film_format"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "iso",
+     "locked": null,
+     "name": "iso",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "iso"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "amount",
+     "locked": null,
+     "name": "amount",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "amount"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "color_amount",
+     "locked": null,
+     "name": "color_amount",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "color_amount"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "seed",
+     "locked": null,
+     "name": "seed",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "account_for_existing",
+     "locked": null,
+     "name": "account_for_existing",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "account_for_existing"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      49,
+      52,
+      54
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "report",
+     "locked": null,
+     "name": "report",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PhotoFinishSmartGrain"
+   },
+   "widgets_values": [
+    "medium format (6x7)",
+    "200",
+    1,
+    0.08,
+    31915620418,
+    "fixed",
+    true
+   ],
+   "widgets_values_named": {
+    "film_format": "medium format (6x7)",
+    "iso": "200",
+    "amount": 1,
+    "color_amount": 0.08,
+    "seed": 31915620418,
+    "control_after_generate": "fixed",
+    "account_for_existing": true
+   }
+  },
+  {
+   "id": 33,
+   "type": "PreviewAny",
+   "pos": [
+    3040,
+    1812
+   ],
+   "size": [
+    320,
+    140
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "source",
+     "locked": null,
+     "name": "source",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Report",
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 34,
+   "type": "PreviewAny",
+   "pos": [
+    3040,
+    2242
+   ],
+   "size": [
+    320,
+    140
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "source",
+     "locked": null,
+     "name": "source",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Report",
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 35,
+   "type": "PreviewAny",
+   "pos": [
+    3410,
+    1932
+   ],
+   "size": [
+    320,
+    140
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "source",
+     "locked": null,
+     "name": "source",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Report",
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 36,
+   "type": "PreviewAny",
+   "pos": [
+    3410,
+    2362
+   ],
+   "size": [
+    320,
+    140
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "source",
+     "locked": null,
+     "name": "source",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Report",
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 37,
+   "type": "PreviewAny",
+   "pos": [
+    3780,
+    1932
+   ],
+   "size": [
+    320,
+    140
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "source",
+     "locked": null,
+     "name": "source",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Report",
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 38,
+   "type": "PhotoFinishFaceIdentityCheck",
+   "pos": [
+    4270,
+    1640
+   ],
+   "size": [
+    340,
+    146
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "original",
+     "locked": null,
+     "name": "original",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 48
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "result",
+     "locked": null,
+     "name": "result",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 49
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "min_face",
+     "locked": null,
+     "name": "min_face",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "min_face"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "ok_above",
+     "locked": null,
+     "name": "ok_above",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "ok_above"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "check_above",
+     "locked": null,
+     "name": "check_above",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "check_above"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "annotated",
+     "locked": null,
+     "name": "annotated",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      50
+     ]
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "lowest_similarity",
+     "locked": null,
+     "name": "lowest_similarity",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "report",
+     "locked": null,
+     "name": "report",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      51
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PhotoFinishFaceIdentityCheck"
+   },
+   "widgets_values": [
+    96,
+    0.8,
+    0.65
+   ],
+   "widgets_values_named": {
+    "min_face": 96,
+    "ok_above": 0.8,
+    "check_above": 0.65
+   }
+  },
+  {
+   "id": 39,
+   "type": "PreviewImage",
+   "pos": [
+    4740,
+    1640
+   ],
+   "size": [
+    420,
+    360
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 50
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Faces (green = same person)",
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   }
+  },
+  {
+   "id": 40,
+   "type": "PreviewAny",
+   "pos": [
+    4270,
+    1856
+   ],
+   "size": [
+    420,
+    200
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "source",
+     "locked": null,
+     "name": "source",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "*",
+     "pos": null,
+     "link": 51
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Face report",
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  },
+  {
+   "id": 41,
+   "type": "SaveImage",
+   "pos": [
+    5210,
+    1640
+   ],
+   "size": [
+    420,
+    360
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 52
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "filename_prefix",
+     "locked": null,
+     "name": "filename_prefix",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Save: after",
+   "properties": {},
+   "widgets_values": [
+    "ComfyUI"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "ComfyUI"
+   },
+   "color": "#a14a4a"
+  },
+  {
+   "id": 42,
+   "type": "ImageCompare",
+   "pos": [
+    5680,
+    1640
+   ],
+   "size": [
+    420,
+    420
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image_a",
+     "locked": null,
+     "name": "image_a",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 53
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "image_b",
+     "locked": null,
+     "name": "image_b",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 54
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "compare_view",
+     "locked": null,
+     "name": "compare_view",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGECOMPARE",
+     "widget": {
+      "name": "compare_view"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "title": "Compare: before vs after",
+   "properties": {
+    "Node name for S&R": "ImageCompare"
+   },
+   "widgets_values": [],
+   "widgets_values_named": {}
+  }
+ ],
+ "links": [
+  [
+   1,
+   27,
+   0,
+   28,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   28,
+   1,
+   33,
+   0,
+   "STRING"
+  ],
+  [
+   3,
+   28,
+   0,
+   29,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   29,
+   1,
+   34,
+   0,
+   "STRING"
+  ],
+  [
+   5,
+   29,
+   0,
+   30,
+   0,
+   "IMAGE"
+  ],
+  [
+   6,
+   30,
+   1,
+   35,
+   0,
+   "STRING"
+  ],
+  [
+   7,
+   30,
+   0,
+   31,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   31,
+   1,
+   36,
+   0,
+   "STRING"
+  ],
+  [
+   9,
+   31,
+   0,
+   32,
+   0,
+   "IMAGE"
+  ],
+  [
+   10,
+   32,
+   1,
+   37,
+   0,
+   "STRING"
+  ],
+  [
+   11,
+   3,
+   0,
+   4,
+   0,
+   "IMAGE"
+  ],
+  [
+   12,
+   4,
+   1,
+   5,
+   0,
+   "STRING"
+  ],
+  [
+   13,
+   4,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   4,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   15,
+   6,
+   0,
+   7,
+   1,
+   "STRING"
+  ],
+  [
+   16,
+   6,
+   4,
+   23,
+   1,
+   "STRING"
+  ],
+  [
+   17,
+   6,
+   1,
+   41,
+   1,
+   "STRING"
+  ],
+  [
+   18,
+   4,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   19,
+   8,
+   0,
+   9,
+   0,
+   "INT"
+  ],
+  [
+   20,
+   8,
+   1,
+   9,
+   1,
+   "INT"
+  ],
+  [
+   21,
+   4,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   22,
+   9,
+   0,
+   10,
+   2,
+   "FLOAT"
+  ],
+  [
+   23,
+   10,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   24,
+   13,
+   0,
+   14,
+   1,
+   "CLIP"
+  ],
+  [
+   25,
+   10,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   26,
+   12,
+   0,
+   14,
+   2,
+   "STRING"
+  ],
+  [
+   27,
+   14,
+   0,
+   15,
+   0,
+   "STRING"
+  ],
+  [
+   28,
+   14,
+   1,
+   16,
+   0,
+   "STRING"
+  ],
+  [
+   29,
+   18,
+   0,
+   20,
+   0,
+   "CLIP"
+  ],
+  [
+   31,
+   10,
+   0,
+   20,
+   1,
+   "IMAGE"
+  ],
+  [
+   30,
+   14,
+   0,
+   20,
+   4,
+   "STRING"
+  ],
+  [
+   32,
+   19,
+   0,
+   20,
+   3,
+   "VAE"
+  ],
+  [
+   33,
+   11,
+   0,
+   20,
+   6,
+   "INT"
+  ],
+  [
+   34,
+   11,
+   1,
+   20,
+   7,
+   "INT"
+  ],
+  [
+   35,
+   17,
+   0,
+   21,
+   0,
+   "MODEL"
+  ],
+  [
+   36,
+   20,
+   0,
+   21,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   37,
+   20,
+   1,
+   21,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   38,
+   20,
+   2,
+   21,
+   3,
+   "LATENT"
+  ],
+  [
+   39,
+   21,
+   0,
+   22,
+   0,
+   "LATENT"
+  ],
+  [
+   40,
+   19,
+   0,
+   22,
+   1,
+   "VAE"
+  ],
+  [
+   41,
+   22,
+   0,
+   23,
+   0,
+   "IMAGE"
+  ],
+  [
+   42,
+   4,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   43,
+   22,
+   0,
+   24,
+   1,
+   "IMAGE"
+  ],
+  [
+   44,
+   24,
+   1,
+   25,
+   0,
+   "STRING"
+  ],
+  [
+   45,
+   26,
+   0,
+   27,
+   2,
+   "BOOLEAN"
+  ],
+  [
+   46,
+   22,
+   0,
+   27,
+   0,
+   "IMAGE"
+  ],
+  [
+   47,
+   24,
+   0,
+   27,
+   1,
+   "IMAGE"
+  ],
+  [
+   48,
+   4,
+   0,
+   38,
+   0,
+   "IMAGE"
+  ],
+  [
+   49,
+   32,
+   0,
+   38,
+   1,
+   "IMAGE"
+  ],
+  [
+   50,
+   38,
+   0,
+   39,
+   0,
+   "IMAGE"
+  ],
+  [
+   51,
+   38,
+   2,
+   40,
+   0,
+   "STRING"
+  ],
+  [
+   52,
+   32,
+   0,
+   41,
+   0,
+   "IMAGE"
+  ],
+  [
+   53,
+   4,
+   0,
+   42,
+   0,
+   "IMAGE"
+  ],
+  [
+   54,
+   32,
+   0,
+   42,
+   1,
+   "IMAGE"
+  ]
+ ],
+ "floatingLinks": null,
+ "groups": [
+  {
+   "id": 1,
+   "title": "Read me",
+   "bounding": [
+    0,
+    0,
+    640,
+    1430
+   ],
+   "color": "#b58b2a",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "1. Crop the photo off its card",
+   "bounding": [
+    725,
+    0,
+    1280,
+    810
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "2. Size for Fibo",
+   "bounding": [
+    2100,
+    0,
+    480,
+    770
+   ],
+   "color": "#3f9e8c",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "3. Edit prompt (local vision model)",
+   "bounding": [
+    2675,
+    0,
+    930,
+    1032
+   ],
+   "color": "#a1309b",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "4. Restore & colorize (Fibo 2)",
+   "bounding": [
+    3700,
+    0,
+    1260,
+    746
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "5. Fibo, or Color Only for the scan's detail",
+   "bounding": [
+    2100,
+    1550,
+    810,
+    460
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 7,
+   "title": "6. Finish",
+   "bounding": [
+    3000,
+    1550,
+    1140,
+    1002
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 8,
+   "title": "7. Check faces, save & compare",
+   "bounding": [
+    4225,
+    1550,
+    1910,
+    560
+   ],
+   "color": "#b06634",
+   "flags": {}
+  }
+ ],
+ "definitions": null,
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.55,
+   "offset": [
+    80,
+    120
+   ]
+  },
+  "reroutes": null
+ },
+ "version": 0.4
+}
