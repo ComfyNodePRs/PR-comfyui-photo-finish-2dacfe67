@@ -1608,35 +1608,7 @@
     40
    ]
   },
-  "reroutes": [
-   {
-    "id": 1,
-    "pos": [
-     1155,
-     -40
-    ],
-    "linkIds": [
-     12
-    ]
-   },
-   {
-    "id": 2,
-    "pos": [
-     4060,
-     -40
-    ],
-    "parentId": 1,
-    "linkIds": [
-     12
-    ]
-   }
-  ],
-  "linkExtensions": [
-   {
-    "id": 12,
-    "parentId": 2
-   }
-  ]
+  "reroutes": null
  },
  "version": 0.4
 }
