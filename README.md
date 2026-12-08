@@ -11,8 +11,8 @@ until you've looked at the result.
 ![A cabinet card of three children from about 1915, wiping between the scan and the restored color photo](docs/images/hero.webp)
 
 *A cabinet card from about 1915, cropped off its mount, restored and colorized with Fibo 2, and finished with the
-Smart nodes. Face Identity Check scores the three children 0.92 to 0.97 against the scan. Fibo also painted out the
-woman half hidden behind the baby on the left, who was there to hold the baby still.*
+Smart nodes. Face Identity Check scores the three children 0.93 to 0.98 against the scan. It can't check the adult half
+hidden behind the baby on the left, most likely there to hold the baby still, because their face is hidden.*
 
 ## Install
 
@@ -54,8 +54,7 @@ compares each face with the scan. It took 7 minutes on an RTX 5080.
 ![The restore workflow in ComfyUI, one row of seven groups from cropping the scan to checking faces, shown in three bands](docs/images/workflow_restore.png)
 
 Fibo redraws everything, faces included. Turn on Use Color Only to keep the scan's detail instead, with only Fibo's
-color and broad light and shade on top. Faces keep their exact features, but the dust and scratches stay too, and so
-does the woman that Fibo painted out.
+color and broad light and shade on top. Faces keep their exact features, but the dust and scratches stay too.
 
 ![Two faces from the card, as the scan, Fibo's result and Color Only's result](docs/images/color_only.jpg)
 
@@ -63,8 +62,7 @@ does the woman that Fibo painted out.
 
 The workflow needs Fibo 2 Dev, its text encoder and flux2-vae from
 [Comfy-Org/Fibo-2.0](https://huggingface.co/Comfy-Org/Fibo-2.0), and Qwen3.5 9B for the prompt from
-[Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image). Its Models note says which folder each file
-goes in.
+[Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image).
 
 ## Nodes
 
